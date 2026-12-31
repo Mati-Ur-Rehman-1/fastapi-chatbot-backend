@@ -23,9 +23,10 @@ def init_graph() -> None:
 
     _pool = ConnectionPool(
         conninfo=settings.database_url,
-        kwargs={"autocommit": True, "prepare_threshold": 0, "row_factory": dict_row},
-        min_size=1,
-        max_size=10,
+        kwargs={"autocommit": True, "prepare_threshold": None, "row_factory": dict_row},
+        min_size=2,
+        max_size=50,
+        timeout=30.0,
         open=True,
     )
     _checkpointer = PostgresSaver(_pool)

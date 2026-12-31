@@ -1,5 +1,6 @@
 from contextlib import asynccontextmanager
 
+from anyio import to_thread
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
@@ -11,6 +12,8 @@ from routers import auth, chat, conversations
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
+    limiter = to_thread.current_default_thread_limiter()
+    limiter.total_tokens = 100
     Base.metadata.create_all(bind=engine)
     init_graph()
     try:
