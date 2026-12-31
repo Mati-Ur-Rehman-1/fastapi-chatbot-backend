@@ -1,12 +1,11 @@
 from collections.abc import Generator
 
-from sqlalchemy import create_engine
+from sqlalchemy import NullPool, create_engine
 from sqlalchemy.orm import DeclarativeBase, Session, sessionmaker
 
 from config import settings
 
-engine = create_engine(settings.sqlalchemy_database_url,pool_size=20,max_overflow=25,pool_pre_ping=True,)
-
+engine = create_engine(settings.sqlalchemy_database_url,poolclass=NullPool,connect_args={"prepare_threshold": None},)
 SessionLocal = sessionmaker(bind=engine, autoflush=False, autocommit=False)
 
     
